@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Revista Digital | Comunicación en la Ingeniería</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tu hoja de estilos -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!--==========================================
+            LECTOR DE LA REVISTA
+===========================================-->
+
+<section class="lector-revista" id="revista">
+
+    <div class="titulo-revista">
+
+        <span>📚 Primera edición • Julio 2026</span>
+
+        <h2>Lee nuestra revista digital</h2>
+
+        <p>
+            Explora la primera edición de nuestra revista
+            <strong>"Comunicación en la Ingeniería"</strong>
+            directamente desde el navegador. Puedes leerla sin salir
+            de esta página o descargar el archivo PDF.
+        </p>
+
+        <div class="datos-revista">
+
+            <div class="dato">
+
+                <h3>15</h3>
+
+                <p>Páginas</p>
+
+            </div>
+
+            <div class="dato">
+
+                <h3>2026</h3>
+
+                <p>Edición</p>
+
+            </div>
+
+            <div class="dato">
+
+                <h3>★★★★★</h3>
+
+                <p>Primera publicación</p>
+
+            </div>
+
+        </div>
+
+        <div class="acciones">
+
+            <button id="abrirPDF" class="btn-leer">
+
+                📖 Leer Revista
+
+            </button>
+
+            <a
+                href="/IMAGENES/PRIMER_REVISTA.pdf"
+                download
+                class="btn-descargar">
+
+                ⬇ Descargar PDF
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="visorPDF" class="visor-pdf">
+
+        <iframe
+            src="/IMAGENES/PRIMER_REVISTA.pdf"
+            title="Revista Digital"
+            loading="lazy">
+
+        </iframe>
+
+    </div>
+
+</section>
+
+<script>
+
+const boton=document.getElementById("abrirPDF");
+
+const visor=document.getElementById("visorPDF");
+
+visor.style.display="none";
+
+boton.addEventListener("click",function(){
+
+    if(visor.style.display==="none"){
+
+        visor.style.display="block";
+
+        boton.innerHTML="❌ Cerrar Revista";
+
+        visor.scrollIntoView({
+
+            behavior:"smooth"
+
+        });
+
+    }else{
+
+        visor.style.display="none";
+
+        boton.innerHTML="📖 Leer Revista";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
